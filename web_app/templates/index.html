@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>konrkx.ai — Realtime Voice & Text AI for Indian CA Firms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --text-dim: #a1a1aa;
+      --brand-green: #107e44;
+      --brand-green-hover: #0c6436;
+      --brand-green-light: #eaf6ee;
+      --border-color: #e4e4e7;
+      --card-bg: #fafafa;
+      --orb-shadow: rgba(46, 139, 87, 0.35);
+      --warning-color: #d97706;
+      --danger-color: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .announcement-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 9px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13px;
+      color: #3f3f46;
+    }
+
+    .announcement-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .announcement-link {
+      color: var(--brand-green);
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 56px;
+      border-bottom: 1px solid var(--border-color);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-icon {
+      color: var(--brand-green);
+      font-size: 24px;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: #18181b;
+    }
+
+    .logo-text span {
+      color: var(--brand-green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      color: #52525b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-nav-outline {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #27272a;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    .btn-nav-primary {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--brand-green);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      cursor: pointer;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 44px 24px 22px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Newsreader', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: #3f3f46;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-family: 'Newsreader', serif;
+      font-size: 50px;
+      font-weight: 500;
+      line-height: 1.15;
+      color: #18181b;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-hero-primary {
+      background: var(--brand-green);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-hero-stop {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-hero-secondary {
+      background: white;
+      color: #27272a;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 2-Persona Carousel */
+    .two-orb-stage {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .carousel-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      position: relative;
+      width: 100%;
+    }
+
+    .carousel-nav-btn {
+      background: white;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      width: 40px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #52525b;
+      font-size: 18px;
+    }
+
+    .orb-stage-window {
+      width: 380px;
+      height: 220px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .orb-slider-track {
+      display: flex;
+      align-items: center;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: 90px;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .orb-slider-track.active-female {
+      transform: translateX(calc(-50% + 140px));
+    }
+
+    .orb-slider-track.active-male {
+      transform: translateX(calc(-50% - 140px));
+    }
+
+    .voice-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .voice-node.selected {
+      transform: scale(1);
+      opacity: 1;
+      filter: blur(0px);
+    }
+
+    .voice-node.unselected {
+      transform: scale(0.65);
+      opacity: 0.45;
+      filter: blur(1px);
+    }
+
+    .sphere-orb {
+      width: 175px;
+      height: 175px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #9ae6b4, #38a169 55%, #1c4532 95%);
+      box-shadow: 0 10px 45px var(--orb-shadow), inset 0 0 25px rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .male-orb {
+      background: radial-gradient(circle at 40% 35%, #86efac, #16a34a 55%, #14532d 95%);
+    }
+
+    .sphere-orb.listening {
+      background: radial-gradient(circle at 40% 35%, #fde047, #ca8a04 55%, #713f12 95%) !important;
+      box-shadow: 0 10px 45px rgba(202, 138, 4, 0.45) !important;
+      animation: pulse-ring 1.3s infinite ease-in-out;
+    }
+
+    .sphere-orb.speaking {
+      animation: orb-breathe 1.5s infinite ease-in-out;
+      box-shadow: 0 10px 60px rgba(46, 139, 87, 0.65), inset 0 0 35px rgba(255, 255, 255, 0.8);
+      transform: scale(1.05);
+    }
+
+    @keyframes orb-breathe {
+      0%, 100% { transform: scale(1.02); }
+      50% { transform: scale(1.10); }
+    }
+
+    @keyframes pulse-ring {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .orb-mic-btn {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #18181b;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      pointer-events: none;
+    }
+
+    .orb-mic-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .persona-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .persona-select-btn {
+      border: 1px solid #e4e4e7;
+      background: #fafafa;
+      color: #71717a;
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .persona-select-btn.active {
+      border-color: var(--brand-green);
+      background: var(--brand-green-light);
+      color: var(--brand-green);
+    }
+
+    .call-state-pill {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Workspace Section with Text Input Bar */
+    .workspace-section {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 50px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      padding: 0 24px;
+    }
+
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f4f4f5;
+    }
+
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #27272a;
+    }
+
+    .status-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      background: var(--brand-green-light);
+      color: var(--brand-green);
+    }
+
+    .transcript-scroller {
+      height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 13.5px;
+    }
+
+    .t-msg-user {
+      align-self: flex-end;
+      background: #f4f4f5;
+      color: #18181b;
+      padding: 8px 14px;
+      border-radius: 12px 12px 2px 12px;
+      max-width: 82%;
+    }
+
+    .t-msg-ai {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      color: #27272a;
+      padding: 8px 14px;
+      border-radius: 12px 12px 12px 2px;
+      max-width: 82%;
+      border-left: 3px solid var(--brand-green);
+    }
+
+    .t-msg-warn {
+      border-left: 3px solid var(--warning-color) !important;
+      background: #fffbeb !important;
+      color: #92400e !important;
+    }
+
+    .t-msg-disc {
+      border-left: 3px solid var(--danger-color) !important;
+      background: #fef2f2 !important;
+      color: #991b1b !important;
+    }
+
+    /* Interactive Text Box Container */
+    .chat-input-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f4f4f5;
+    }
+
+    .text-input-field {
+      flex: 1;
+      border: 1px solid #d4d4d8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .text-input-field:focus {
+      border-color: var(--brand-green);
+    }
+
+    .btn-send-text {
+      background: var(--brand-green);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-send-text:hover {
+      background: var(--brand-green-hover);
+    }
+
+    .lead-row-card {
+      background: #fafafa;
+      border: 1px solid #f4f4f5;
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .lead-tag {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .lead-val {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--brand-green);
+    }
+
+    .lead-val.empty {
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    .latency-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .lat-box {
+      background: #fafafa;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .lat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-green);
+    }
+
+    .lat-lbl {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .shield-info-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fcfdfc;
+      border: 1px solid #e2f2e7;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12px;
+      color: #4a5568;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 24px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-badge">
+      🌿 Introducing konrkx.ai Realtime CA Agents, at ₹0.02/turn.
+      <a href="#demo" class="announcement-link">Try Live Voice & Text →</a>
+    </span>
+  </div>
+
+  <nav>
+    <div class="nav-left">
+      <a href="/" class="logo-mark">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">konrkx<span>.ai</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link">Models</a></li>
+        <li><a href="#" class="nav-link">CA Workflows</a></li>
+        <li><a href="#" class="nav-link">Token Shield</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <button class="btn-nav-outline">Contact Sales</button>
+      <button class="btn-nav-primary" onclick="triggerCallStart()">Try konrkx.ai</button>
+    </div>
+  </nav>
+
+  <section class="hero" id="demo">
+    <div class="hero-eyebrow">#1-ranked for realtime voice.</div>
+    <h1 class="hero-title">Models and agents built on frontier research.</h1>
+    <p class="hero-desc">
+      Voice & text agents that answer inquiries, file tax requests, and extract structured client lead cards in live conversation.
+    </p>
+    <div class="hero-ctas">
+      <button class="btn-hero-primary" id="btnMainCta" onclick="triggerCallStart()">
+        <span>🌿</span> Try Voice Mode
+      </button>
+      <button class="btn-hero-stop" id="btnStopSpeech" onclick="stopAssistantSpeech()">
+        ⏹ Stop Speaking
+      </button>
+      <button class="btn-hero-secondary" onclick="resetCall()">Reset Session</button>
+    </div>
+  </section>
+
+  <!-- 2-Persona Animated Carousel Stage -->
+  <div class="two-orb-stage">
+    <div class="carousel-row">
+      <button class="carousel-nav-btn" onclick="switchPersona('female')">‹</button>
+
+      <div class="orb-stage-window">
+        <div class="orb-slider-track active-female" id="orbTrack">
+          
+          <div class="voice-node selected" id="nodePriya" onclick="handleOrbClick('female')">
+            <div class="sphere-orb" id="orbPriya" title="Priya - Click to Speak">
+              <div class="orb-mic-btn">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                  <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-node unselected" id="nodeRahul" onclick="handleOrbClick('male')">
+            <div class="sphere-orb male-orb" id="orbRahul" title="Rahul - Click to Speak">
+              <div class="orb-mic-btn">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                  <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="carousel-nav-btn" onclick="switchPersona('male')">›</button>
+    </div>
+
+    <div class="persona-badge-group">
+      <button class="persona-select-btn active" id="btnPriya" onclick="switchPersona('female')">
+        👩‍💼 Priya (Senior Receptionist)
+      </button>
+      <button class="persona-select-btn" id="btnRahul" onclick="switchPersona('male')">
+        👨‍💼 Rahul (Front Desk Executive)
+      </button>
+    </div>
+
+    <div class="call-state-pill" id="callStatusText">Click green orb to speak or type message below</div>
+  </div>
+
+  <!-- Operational Workspace with Dialogue Box & Text Input -->
+  <div class="workspace-section">
+    <div class="panel-card">
+      <div class="panel-header">
+        <span class="panel-title">💬 Live Dialogue Stream (Voice & Text)</span>
+        <span class="status-tag" id="tokenShieldBadge">Token Shield Active</span>
+      </div>
+      
+      <div class="transcript-scroller" id="transcriptBox">
+        <div class="t-msg-ai">Click the green orb to speak, or type a client query in the box below to test Priya & Rahul.</div>
+      </div>
+
+      <!-- Text Input Field for ChatGPT and Text Users -->
+      <form class="chat-input-bar" id="chatForm" onsubmit="handleTextSubmit(event)">
+        <input 
+          type="text" 
+          id="userTextInput" 
+          class="text-input-field" 
+          placeholder="Type your query (e.g. मेरा नाम विक्रम है, मुझे नया GST नंबर चाहिए, फ़ोन 9829012345)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-send-text">Send ➔</button>
+      </form>
+    </div>
+
+    <!-- Structured Lead Intelligence -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <span class="panel-title">📋 Captured Client Lead</span>
+        <span class="status-tag" style="background:#f4f4f5; color:#52525b;">Structured Output</span>
+      </div>
+      
+      <div class="lead-row-card">
+        <span class="lead-tag">Caller Name</span>
+        <span class="lead-val empty" id="cardName">Not captured yet</span>
+      </div>
+      <div class="lead-row-card">
+        <span class="lead-tag">Phone Number</span>
+        <span class="lead-val empty" id="cardPhone">Not captured yet</span>
+      </div>
+      <div class="lead-row-card">
+        <span class="lead-tag">Service Inquired</span>
+        <span class="lead-val empty" id="cardService">Not identified yet</span>
+      </div>
+
+      <div class="latency-grid">
+        <div class="lat-box">
+          <div class="lat-num" id="latSTT">0.42s</div>
+          <div class="lat-lbl">STT</div>
+        </div>
+        <div class="lat-box">
+          <div class="lat-num" id="latLLM">1.10s</div>
+          <div class="lat-lbl">Gemini</div>
+        </div>
+        <div class="lat-box">
+          <div class="lat-num" id="latTTS">0.82s</div>
+          <div class="lat-lbl">Sonic Voice</div>
+        </div>
+        <div class="lat-box">
+          <div class="lat-num" id="latTotal">2.34s</div>
+          <div class="lat-lbl">Total Latency</div>
+        </div>
+      </div>
+
+      <div class="shield-info-box">
+        <span>🛡️</span>
+        <span id="shieldNotice">
+          Smart Token Guard monitors intent in both voice and text. Banter gets 1 warning before auto cutoff.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>© 2026 konrkx.ai — Enterprise Voice & Text Telephony Infrastructure.</div>
+    <div>Sub-2s Realtime Telephony • Indian Hinglish/Hindi Natural Intelligence</div>
+  </footer>
+
+  <script>
+    let currentSessionId = null;
+    let selectedPersona = 'female';
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let isTerminated = false;
+    let audioPlayer = new Audio();
+
+    const orbTrack = document.getElementById('orbTrack');
+    const nodePriya = document.getElementById('nodePriya');
+    const nodeRahul = document.getElementById('nodeRahul');
+    const orbPriya = document.getElementById('orbPriya');
+    const orbRahul = document.getElementById('orbRahul');
+    const callStatusText = document.getElementById('callStatusText');
+    const transcriptBox = document.getElementById('transcriptBox');
+    const tokenShieldBadge = document.getElementById('tokenShieldBadge');
+    const shieldNotice = document.getElementById('shieldNotice');
+    const btnStopSpeech = document.getElementById('btnStopSpeech');
+    const userTextInput = document.getElementById('userTextInput');
+
+    function getActiveOrb() {
+      return selectedPersona === 'female' ? orbPriya : orbRahul;
+    }
+
+    function switchPersona(gender) {
+      if (selectedPersona === gender) return;
+      selectedPersona = gender;
+      stopAssistantSpeech();
+
+      document.getElementById('btnPriya').classList.toggle('active', gender === 'female');
+      document.getElementById('btnRahul').classList.toggle('active', gender === 'male');
+
+      if (gender === 'female') {
+        orbTrack.className = "orb-slider-track active-female";
+        nodePriya.className = "voice-node selected";
+        nodeRahul.className = "voice-node unselected";
+        callStatusText.innerText = "Switched to Priya. Speak or type below.";
+      } else {
+        orbTrack.className = "orb-slider-track active-male";
+        nodePriya.className = "voice-node unselected";
+        nodeRahul.className = "voice-node selected";
+        callStatusText.innerText = "Switched to Rahul. Speak or type below.";
+      }
+
+      if (currentSessionId) resetCall();
+    }
+
+    function handleOrbClick(clickedPersona) {
+      if (clickedPersona && clickedPersona !== selectedPersona) {
+        switchPersona(clickedPersona);
+        return;
+      }
+      if (!audioPlayer.paused) {
+        stopAssistantSpeech();
+        return;
+      }
+      if (!currentSessionId) {
+        startCall();
+      } else {
+        toggleRecording();
+      }
+    }
+
+    function triggerCallStart() {
+      if (!currentSessionId) {
+        startCall();
+      } else {
+        toggleRecording();
+      }
+    }
+
+    function stopAssistantSpeech() {
+      if (audioPlayer) {
+        audioPlayer.pause();
+        audioPlayer.currentTime = 0;
+      }
+      btnStopSpeech.style.display = "none";
+      getActiveOrb().className = selectedPersona === 'female' ? "sphere-orb" : "sphere-orb male-orb";
+      callStatusText.innerText = "Speech stopped. Ready for next turn.";
+    }
+
+    async function startCall() {
+      isTerminated = false;
+      const activeOrb = getActiveOrb();
+      callStatusText.innerText = `Connecting to ${selectedPersona === 'male' ? 'Rahul' : 'Priya'}...`;
+      activeOrb.className = selectedPersona === 'female' ? "sphere-orb speaking" : "sphere-orb male-orb speaking";
+
+      const formData = new FormData();
+      formData.append('persona', selectedPersona);
+
+      try {
+        const resp = await fetch('/api/session/start', { method: 'POST', body: formData });
+        const data = await resp.json();
+        currentSessionId = data.session_id;
+
+        transcriptBox.innerHTML = '';
+        addTranscriptMsg(data.reply, 'ai');
+
+        tokenShieldBadge.innerText = "Token Shield Active";
+        tokenShieldBadge.style.background = "#eaf6ee";
+        tokenShieldBadge.style.color = "#107e44";
+
+        playAudioFromBase64(data.audio_base64, () => {
+          callStatusText.innerText = `Ready! Speak with orb or type in the box below.`;
+          activeOrb.className = selectedPersona === 'female' ? "sphere-orb" : "sphere-orb male-orb";
+        });
+      } catch (err) {
+        callStatusText.innerText = "Connection error. Please try again.";
+        activeOrb.className = selectedPersona === 'female' ? "sphere-orb" : "sphere-orb male-orb";
+      }
+    }
+
+    // Handles Text Submission from the input box
+    async function handleTextSubmit(event) {
+      event.preventDefault();
+      const message = userTextInput.value.trim();
+      if (!message || isTerminated) return;
+
+      if (!currentSessionId) {
+        await startCall();
+      }
+
+      userTextInput.value = '';
+      addTranscriptMsg(message, 'user');
+      callStatusText.innerText = "Processing message...";
+
+      const formData = new FormData();
+      formData.append('session_id', currentSessionId);
+      formData.append('message', message);
+
+      const activeOrb = getActiveOrb();
+
+      try {
+        const resp = await fetch('/api/text/turn', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await resp.json();
+
+        handleTurnResponse(data, activeOrb);
+      } catch (err) {
+        callStatusText.innerText = "Error sending message.";
+      }
+    }
+
+    // Handles Voice Recording Toggle
+    async function toggleRecording() {
+      if (isTerminated) return;
+      const activeOrb = getActiveOrb();
+
+      if (!audioPlayer.paused) {
+        stopAssistantSpeech();
+      }
+
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = e => {
+            if (e.data.size > 0) audioChunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = sendVoiceTurn;
+
+          mediaRecorder.start();
+          isRecording = true;
+          activeOrb.classList.add('listening');
+          callStatusText.innerText = "Listening... (Click orb when done speaking)";
+        } catch (err) {
+          alert("Microphone access error: " + err);
+        }
+      } else {
+        isRecording = false;
+        callStatusText.innerText = "Processing with assistant...";
+        activeOrb.classList.remove('listening');
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+      }
+    }
+
+    async function sendVoiceTurn() {
+      const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+      const formData = new FormData();
+      formData.append('session_id', currentSessionId);
+      formData.append('audio_file', audioBlob, 'caller.wav');
+
+      const activeOrb = getActiveOrb();
+
+      try {
+        const resp = await fetch('/api/voice/turn', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await resp.json();
+
+        if (data.status === 'silence_ignored') {
+          callStatusText.innerText = "Silence detected. Click orb when ready to speak.";
+          activeOrb.className = selectedPersona === 'female' ? "sphere-orb" : "sphere-orb male-orb";
+          return;
+        }
+
+        if (data.status === 'unsupported_audio_format' || data.status === 'invalid_audio' || data.status === 'error') {
+          callStatusText.innerText = data.message || "Could not process audio. Please try again or type below.";
+          activeOrb.className = selectedPersona === 'female' ? "sphere-orb" : "sphere-orb male-orb";
+          return;
+        }
+
+        addTranscriptMsg(data.user_transcript, 'user');
+        handleTurnResponse(data, activeOrb);
+      } catch (err) {
+        callStatusText.innerText = "Error processing speech";
+        activeOrb.className = selectedPersona === 'female' ? "sphere-orb" : "sphere-orb male-orb";
+      }
+    }
+
+    function handleTurnResponse(data, activeOrb) {
+      let msgType = 'ai';
+      if (data.warning_status === 'warned') msgType = 'ai t-msg-warn';
+      if (data.warning_status === 'disconnected') msgType = 'ai t-msg-disc';
+      addTranscriptMsg(data.reply, msgType);
+
+      if (data.warning_status === 'warned') {
+        tokenShieldBadge.innerText = "⚠️ 1st Warning Issued";
+        tokenShieldBadge.style.background = "#fffbeb";
+        tokenShieldBadge.style.color = "#d97706";
+        shieldNotice.innerText = "Banter detected. 1st warning delivered: next off-topic turn will terminate call.";
+        activeOrb.classList.add('warning');
+      } else if (data.warning_status === 'disconnected') {
+        tokenShieldBadge.innerText = "🛑 Call Terminated";
+        tokenShieldBadge.style.background = "#fef2f2";
+        tokenShieldBadge.style.color = "#dc2626";
+        shieldNotice.innerText = "Call auto-terminated to prevent token wastage. Reset session to start over.";
+        activeOrb.classList.add('disconnected');
+        isTerminated = true;
+      } else {
+        tokenShieldBadge.innerText = "Token Shield Active";
+        tokenShieldBadge.style.background = "#eaf6ee";
+        tokenShieldBadge.style.color = "#107e44";
+      }
+
+      if (data.state.caller_name) {
+        const el = document.getElementById('cardName');
+        el.innerText = data.state.caller_name;
+        el.classList.remove('empty');
+      }
+      if (data.state.caller_phone) {
+        const el = document.getElementById('cardPhone');
+        el.innerText = data.state.caller_phone;
+        el.classList.remove('empty');
+      }
+      if (data.state.service_type) {
+        const el = document.getElementById('cardService');
+        el.innerText = formatServiceName(data.state.service_type);
+        el.classList.remove('empty');
+      }
+
+      if (data.latency) {
+        document.getElementById('latSTT').innerText = data.latency.stt + 's';
+        document.getElementById('latLLM').innerText = data.latency.gemini + 's';
+        document.getElementById('latTTS').innerText = data.latency.tts + 's';
+        document.getElementById('latTotal').innerText = data.latency.total + 's';
+      }
+
+      callStatusText.innerText = `${selectedPersona === 'male' ? 'Rahul' : 'Priya'} is replying...`;
+      activeOrb.classList.add('speaking');
+      btnStopSpeech.style.display = "inline-block";
+
+      playAudioFromBase64(data.audio_base64, () => {
+        btnStopSpeech.style.display = "none";
+        if (data.is_terminated) {
+          callStatusText.innerText = "Call ended (Unproductive banter).";
+          activeOrb.className = (selectedPersona === 'female' ? "sphere-orb" : "sphere-orb male-orb") + " disconnected";
+        } else {
+          activeOrb.className = selectedPersona === 'female' ? "sphere-orb" : "sphere-orb male-orb";
+          callStatusText.innerText = "Ready for next message or voice turn";
+        }
+      });
+    }
+
+    function playAudioFromBase64(b64, onComplete) {
+      if (!b64) {
+        if (onComplete) onComplete();
+        return;
+      }
+      audioPlayer.src = "data:audio/wav;base64," + b64;
+      audioPlayer.play();
+      audioPlayer.onended = () => {
+        btnStopSpeech.style.display = "none";
+        if (onComplete) onComplete();
+      };
+    }
+
+    function addTranscriptMsg(text, senderClass) {
+      const msg = document.createElement('div');
+      msg.className = senderClass === 'user' ? 't-msg-user' : (senderClass.includes('t-msg-') ? senderClass : 't-msg-ai');
+      msg.innerText = text;
+      transcriptBox.appendChild(msg);
+      transcriptBox.scrollTop = transcriptBox.scrollHeight;
+    }
+
+    function formatServiceName(srv) {
+      const map = {
+        'itr_filing': 'ITR Filing',
+        'new_gst_registration': 'New GST Registration',
+        'existing_gst_issue': 'GST Notice / Compliance',
+        'company_incorporation': 'Company Incorporation',
+        'audit_service': 'Statutory / Tax Audit'
+      };
+      return map[srv] || srv;
+    }
+
+    async function resetCall() {
+      isTerminated = false;
+      stopAssistantSpeech();
+
+      const formData = new FormData();
+      if (currentSessionId) formData.append('session_id', currentSessionId);
+      formData.append('persona', selectedPersona);
+
+      const resp = await fetch('/api/session/reset', { method: 'POST', body: formData });
+      const data = await resp.json();
+      currentSessionId = data.session_id;
+
+      transcriptBox.innerHTML = '';
+      addTranscriptMsg(data.reply, 'ai');
+
+      tokenShieldBadge.innerText = "Token Shield Active";
+      tokenShieldBadge.style.background = "#eaf6ee";
+      tokenShieldBadge.style.color = "#107e44";
+      shieldNotice.innerText = "Smart Token Guard monitors intent in both voice and text. Banter gets 1 warning before auto cutoff.";
+
+      document.getElementById('cardName').innerText = 'Not captured yet';
+      document.getElementById('cardName').classList.add('empty');
+      document.getElementById('cardPhone').innerText = 'Not captured yet';
+      document.getElementById('cardPhone').classList.add('empty');
+      document.getElementById('cardService').innerText = 'Not identified yet';
+      document.getElementById('cardService').classList.add('empty');
+
+      const activeOrb = getActiveOrb();
+      activeOrb.className = selectedPersona === 'female' ? "sphere-orb" : "sphere-orb male-orb";
+
+      playAudioFromBase64(data.audio_base64, () => {
+        callStatusText.innerText = "Ready for next message or voice turn";
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "evt_unique_1001": {
+    "lead_id": "lead_1794332204718",
+    "provider_message_id": "msg_exotel_gw_2002",
+    "event_type": "accepted",
+    "processed_at": "2026-11-10T17:57:05Z"
+  },
+  "evt_unique_1002": {
+    "lead_id": "lead_1794332204718",
+    "provider_message_id": "msg_exotel_gw_2002",
+    "event_type": "delivered",
+    "processed_at": "2026-11-10T17:57:09Z"
+  },
+  "evt_unique_1003": {
+    "lead_id": "lead_1794332204718",
+    "provider_message_id": "msg_exotel_gw_2002",
+    "event_type": "failed",
+    "processed_at": "2026-11-10T17:57:11Z"
+  }
+}

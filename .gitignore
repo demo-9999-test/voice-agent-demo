@@ -1,0 +1,11 @@
+.venv/
+AIReceptionist-main/.venv/
+__pycache__/
+*.pyc
+bin/
+*.db-wal
+*.db-shm
+.env
+node_modules/
+scratch/
+AQ.*.txt

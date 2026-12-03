@@ -1,0 +1,13 @@
+{
+  "lead_1794333060806": {
+    "outbox_id": "outbox_lead_1794333060806",
+    "lead_id": "lead_1794333060806",
+    "firm_id": "firm_sharma_assoc",
+    "destination": "partner@sharma-ca.in",
+    "status": "queued",
+    "retries": 0,
+    "max_retries": 3,
+    "created_at": "2026-11-10T17:51:08Z",
+    "idempotency_key": "idem_lead_1794333060806_9811223344"
+  }
+}

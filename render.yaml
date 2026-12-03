@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: konrkx-ai
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CARTESIA_API_KEY
+        sync: false
+      - key: PORT
+        value: 8000
